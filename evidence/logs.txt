@@ -1,0 +1,38 @@
+﻿=== CURL HEALTH (200 OK) ===
+HTTP/1.1 200 OK
+x-correlation-id: exam-FA23-BCS-027
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+content-type: application/json
+Date: Wed, 30 Dec 2026 16:22:49 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"ok","uptime":8.4509126,"timestamp":"2026-12-30T16:22:49.885Z","dependencies":{"api":"up"}}
+
+=== PINO SERVER LOGS (sharing correlationId: exam-FA23-BCS-027) ===
+
+{"level":30,"time":"2026-12-30T16:22:49.785Z","service":"campus-clinic-frontend","correlationId":"exam-FA23-BCS-027","p
+ath":"/api/health","method":"GET","msg":"Health check request received"}
+{"level":30,"time":"2026-12-30T16:22:49.885Z","service":"campus-clinic-frontend","correlationId":"exam-FA23-BCS-027","s
+tatus":200,"apiStatus":"up","msg":"Health check completed"}
+{"level":30,"time":"2026-12-30T16:22:52.067Z","service":"campus-clinic-frontend","correlationId":"exam-FA23-BCS-027-dow
+n","path":"/api/health","method":"GET","msg":"Health check request received"}
+{"level":40,"time":"2026-12-30T16:22:52.079Z","service":"campus-clinic-frontend","correlationId":"exam-FA23-BCS-027-dow
+n","err":"fetch failed","baseUrl":"http://localhost:5000","msg":"Backend API health probe failed"}
+{"level":30,"time":"2026-12-30T16:22:52.079Z","service":"campus-clinic-frontend","correlationId":"exam-FA23-BCS-027-dow
+n","status":503,"apiStatus":"down","msg":"Health check completed"}
+
+
+
+=== CURL HEALTH WHEN API DOWN (503) ===
+HTTP/1.1 503 Service Unavailable
+x-correlation-id: exam-FA23-BCS-027-down
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+content-type: application/json
+Date: Wed, 30 Dec 2026 16:22:52 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"degraded","uptime":10.644897,"timestamp":"2026-12-30T16:22:52.079Z","dependencies":{"api":"down"}}
