@@ -11,6 +11,15 @@ test('student1 can log in, create an appointment, and see it in the list', async
 
   await expect(page).toHaveURL(/\/dashboard/);
 
+  // Pick the first available clinic slot from the dropdown
+  const availableOption = await page
+    .locator('#slot-select option', { hasText: '— Available' })
+    .first()
+    .getAttribute('value');
+  if (availableOption) {
+    await page.locator('#slot-select').selectOption(availableOption);
+  }
+
   const uniqueReason = `Playwright checkup ${Date.now()}`;
   await page.getByLabel('Reason for Appointment').fill(uniqueReason);
   await page.getByRole('button', { name: /book appointment/i }).click();

@@ -6,6 +6,10 @@ import { fetchResourceById } from '@/lib/api';
 // ISR: Revalidate clinic slot details every 30 seconds
 export const revalidate = 30;
 
+export async function generateStaticParams() {
+  return [];
+}
+
 export default async function ResourceDetailPage({
   params,
 }: {
